@@ -3,6 +3,11 @@
 #include "test_probe.c"
 #undef main
 #include <IndustryStandard/Acpi.h>
+#ifdef GU_TEST_X99_BAR0
+/* RAM fixture only. Supply the BAR address observed on X99. */
+#undef GU_BAR0_BASE
+#define GU_BAR0_BASE GU_TEST_X99_BAR0
+#endif
 #ifndef GU_PROBE_BUS
 #define GU_PROBE_BUS 1U /* must match probe.c; -DGU_PROBE_BUS=0x2bU exercises a non-default bus */
 #endif

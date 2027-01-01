@@ -142,6 +142,40 @@ function Get-UsbProbeCaptureStatus([string]$Letter) {
     }
 }
 
+# Inventory only. This record is never a deployment profile.
+function Get-X99InventoryAssessment($Info, $Gpu, $Cards) {
+    $issues = @()
+    if ($Info.BoardProduct -ne 'X99') { $issues += 'board' }
+    if ($Info.CPU -notmatch '\bXeon.*\bE5-2699\s+v3\b') { $issues += 'cpu' }
+    if ($Gpu.PCI.Subsystem -ne '161219da') { $issues += 'subsystem' }
+    if (@($Info.GPUs | Where-Object { $_.PCI.Vendor -eq '10de' }).Count -ne 1) {
+        $issues += 'ambiguous NVIDIA inventory'
+    }
+    if ($Cards.Count -ne 1) {
+        $issues += 'NVIDIA telemetry missing or ambiguous'
+    } else {
+        $card = $Cards[0]
+        $expected = [ordered]@{
+            Name = 'NVIDIA GeForce RTX 3080'
+            Device = '0x220610DE'
+            Subsystem = '0x161219DA'
+            Vbios = '94.02.42.40.1b'
+            Memory = '10240'
+            Bus = '00000000:03:00.0'
+            Compute = '8.6'
+        }
+        foreach ($field in $expected.Keys) {
+            if ($card.$field -ne $expected[$field]) { $issues += "SMI.$field" }
+        }
+    }
+    return [ordered]@{
+        InventoryId = 'rtx3080-2206-x99'
+        InventoryMatches = ($issues.Count -eq 0)
+        Differences = $issues
+        UnlockValidated = $false
+    }
+}
+
 function Get-GpuHardwareInfo {
     $info = [ordered]@{}
     try {
@@ -234,6 +268,26 @@ function Get-GpuHardwareInfo {
             }
             elseif ($bp -match 'H610M H' -and $bv -eq 'FC' -and $nvidiaGpu.PCI.Device -eq '2504') {
                 $match = "Exact Match: h610m-3060 (Gigabyte H610M H / FC / RTX 3060 GA106)"
+            }
+            elseif ($nvidiaGpu.PCI.Device -eq '2206') {
+                $cards = @()
+                try {
+                    $smi = Join-Path ([Environment]::SystemDirectory) 'nvidia-smi.exe'
+                    $rows = & $smi --query-gpu=name,pci.device_id,pci.sub_device_id,vbios_version,memory.total,pci.bus_id,compute_cap --format=csv,noheader,nounits 2>$null
+                    if ($LASTEXITCODE -eq 0) {
+                        $cards = @($rows | ConvertFrom-Csv -Header Name,Device,Subsystem,Vbios,Memory,Bus,Compute)
+                    }
+                } catch { $cards = @() }
+                $inventory = Get-X99InventoryAssessment $info $nvidiaGpu $cards
+                $info['LocalInventory'] = $inventory
+                if ($inventory.InventoryMatches) {
+                    $nvidiaGpu.VramMb = [int]$cards[0].Memory
+                    $nvidiaGpu['Vbios'] = $cards[0].Vbios
+                    $nvidiaGpu['Bus'] = $cards[0].Bus
+                    $match = 'RTX 3080 10 GB / 2206 / X99 identified. Inventory only. Unlock unsupported in this build.'
+                } else {
+                    $match = 'RTX 3080 2206. X99 inventory mismatch: ' + ($inventory.Differences -join ', ') + '. Unlock unverified.'
+                }
             }
             elseif ($nvidiaGpu.IsAmpere) {
                 $match = "Eligible GPU ($($nvidiaGpu.Architecture)): Compatible with Headless USB / Local Profile route."
