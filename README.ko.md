@@ -1,6 +1,6 @@
 # Windows GPU UNLOCK
 
-[English](README.md) | **한국어**
+[English](README.md) | [Português (Brasil)](README.pt-BR.md) | **한국어**
 
 기여자 도구: [진입점 목록 및 정리 제안](docs/ENTRYPOINT-PLAN.ko.md).
 
@@ -9,6 +9,11 @@
 [![Discord 커뮤니티 참여](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WjKsjEqxF)
 [![지원 구성과 호환성 확인](https://img.shields.io/badge/Compatibility-455A64?style=for-the-badge)](docs/COMPATIBILITY.ko.md)
 [![연구와 개선에 기여하기](https://img.shields.io/badge/Contribute-37474F?style=for-the-badge&logo=github&logoColor=white)](docs/CONTRIBUTING.ko.md)
+[![Ko-fi에서 iHeel에게 커피 한 잔 후원하기](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/iheel)
+
+## 이 포크의 X99 및 RTX 3080 지원
+
+[impacifist/Windows-GPU-UNLOCK](https://github.com/impacifist/Windows-GPU-UNLOCK)에서 파생된 이 포크는 **RTX 3080 10GB 비 LHR 모델(2206)**용 실험 프로필을 추가합니다. Xeon E5-2699 v3를 장착한 X99 시스템 한 대에서 진행한 [USB 테스트](research/profile/evidence/x99-3080-2206-usb.md)에서 FP32 누적 연산을 사용한 FP16 처리량은 **약 105 TFLOPS**였습니다. 기본 상태의 추정 상한은 59 TFLOPS입니다. 이 수치는 해당 시스템의 텐서 연산 처리량이며 게임 성능을 예측하지 않습니다. 전원을 완전히 끄면 변경 사항이 사라집니다.
 
 ## 여기서 시작하세요
 
@@ -54,6 +59,7 @@ PR에 남겨주세요. [커뮤니티 룰 — English](docs/DISCORD-RULES.en.md)�
 | **RTX 3070 8GB (2484 / GA104)** | 기여자 로컬 USB 성공 보고 · 실험적 자동 프로필 | [정확한 조건](docs/COMPATIBILITY.ko.md#로컬-프로필-성공-보고) |
 | **RTX 3070 Ti 8GB** | 실기기 성공 보고 · 내부 headless | [지원 구성](docs/COMPATIBILITY.ko.md#프로필-2-asus-tuf-b660m-e-d4--rtx-3070-tiaggregate-console) |
 | **RTX 3080 12GB (220a / GA102)** | 기여자 USB 성공; 좁은 실험적 LOCAL 허용, DP 복구 제한 포함 | [정확한 구성과 근거](evidence/b550-3080-12gb-local/README.ko.md) |
+| **RTX 3080 10GB non-LHR (2206 / GA102)** | X99 시스템 한 대에서 USB 실험 성공 | [테스트 기록](research/profile/evidence/x99-3080-2206-usb.md) |
 | **RTX 3080 10GB LHR (2216 / GA102)** | 실기기 성공 보고 · 내부 headless · Maxsun B760M D4 전용 프로필(attended 5회) | [프로필 7](docs/COMPATIBILITY.ko.md#프로필-7-maxsun-ms-terminator-b760m-d4--rtx-3080-lhraggregate-console) |
 | **기타 RTX 3080 / RTX 3080 Ti** | 비공개/연구 성공 보고; 일반적인 upstream 지원 아님 | [구성 감사](docs/CONFIRMED-SETUPS.ko.md) |
 | **RTX 3090 FE 24GB** | 실기기 성공 기록 · 내부 headless · 기본 프로필 | [지원 구성](docs/COMPATIBILITY.ko.md#프로필-1-asus-tuf-b650m--rtx-3090-fe최초-검증) |

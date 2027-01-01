@@ -1,6 +1,6 @@
 # Windows GPU UNLOCK
 
-**English** | [한국어](README.ko.md)
+**English** | [Português (Brasil)](README.pt-BR.md) | [한국어](README.ko.md)
 
 Contributor tooling: [entry-point inventory and cleanup proposal](docs/ENTRYPOINT-PLAN.en.md).
 
@@ -11,6 +11,10 @@ community contributions.
 [![View compatibility and supported configurations](https://img.shields.io/badge/Compatibility-455A64?style=for-the-badge)](docs/COMPATIBILITY.en.md)
 [![Contribute research and improvements](https://img.shields.io/badge/Contribute-37474F?style=for-the-badge&logo=github&logoColor=white)](docs/CONTRIBUTING.en.md)
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/iheel)
+
+## X99 and RTX 3080 in this fork
+
+This fork of [impacifist/Windows-GPU-UNLOCK](https://github.com/impacifist/Windows-GPU-UNLOCK) adds an experimental profile for the **RTX 3080 10 GB non-LHR (2206)**. On one X99 system with a Xeon E5-2699 v3, the [USB test](research/profile/evidence/x99-3080-2206-usb.md) recorded about **105 TFLOPS in FP16** with FP32 accumulation, compared with an estimated stock ceiling of 59 TFLOPS. This measures tensor throughput on that setup. It does not predict gaming performance. A full shutdown clears the change.
 
 ## Start here
 
@@ -88,6 +92,7 @@ GPU model.** Check the linked motherboard, BIOS and card requirements before bui
 | **RTX 3070 8GB (2484 / GA104)** | Contributor LOCAL USB success reported; experimental automatic profile | [Exact conditions](docs/COMPATIBILITY.en.md#reported-local-profile-success) |
 | **RTX 3070 Ti 8GB** | Hardware success reported; internal headless | [Supported configuration](docs/COMPATIBILITY.en.md#profile-2-asus-tuf-b660m-e-d4--rtx-3070-ti-aggregate-console) |
 | **RTX 3080 12GB (220a / GA102)** | Contributor USB success; narrow experimental LOCAL admission, with reported DP recovery limitation | [Exact setup and evidence](evidence/b550-3080-12gb-local/README.md) |
+| **RTX 3080 10GB non-LHR (2206 / GA102)** | Experimental USB result on one X99 system | [Test report](research/profile/evidence/x99-3080-2206-usb.md) |
 | **RTX 3080 10GB LHR (2216 / GA102)** | Hardware success reported; internal headless; exact Maxsun B760M D4 profile (five attended runs) | [Profile 7](docs/COMPATIBILITY.en.md#profile-7-maxsun-ms-terminator-b760m-d4--rtx-3080-lhr-aggregate-console) |
 | **Other RTX 3080 / RTX 3080 Ti** | Private/research success reports; not general upstream profile support | [Setup audit](docs/CONFIRMED-SETUPS.en.md) |
 | **RTX 3090 FE 24GB** | Hardware success recorded; internal headless; original B650M AMD-retained multi-display experiment | [Supported configuration](docs/COMPATIBILITY.en.md#profile-1-asus-tuf-b650m--rtx-3090-fe-original) |
