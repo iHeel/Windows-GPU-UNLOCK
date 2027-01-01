@@ -1,5 +1,26 @@
 # Changes
 
+## Unreleased — admit and hardware-prove the RTX 3080 (2206) on X99
+
+- `proven.json`: admit GA102 `10de:2206` (RTX 3080 10 GiB non-LHR, `0x2800`) with
+  nvgop `60009`, and add `evidence/x99-3080-2206-usb` citing the hardware success.
+- `gpu-family.h`: admit the `(0x220610de, 0x2800)` GA102 tuple.
+- `probe.c`: add `0x220610de` to the generic-probe identity list.
+- `research/profile/evidence/x99-3080-2206-usb.md`: new evidence record. The
+  headless USB unlock released cleanly (`FINAL status=0`; selectors
+  `SS0=0x88888888 / SS1=0x8` held through the FLR) and measured ~1.8x tensor FP16
+  throughput (~105 TFLOP/s, PyTorch 2.7.1+cu128) on X99 / Xeon E5-2699 v3.
+- Tests: `test_checks.c` and `test_master_attributes.c` use `0x220a10de` (a
+  non-target RTX 3080) for their "foreign id is rejected" cases, since
+  `0x220610de` is now a valid target; `test_make_profile.py` uses `0x4000` for its
+  still-unproven GA102 memory-size refusal case.
+- Existing branch WIP carried in this commit: the `test_probe_generic.c` X99 BAR0
+  RAM-fixture knob and the `GpuUnlockUtility.ps1` inventory-only X99 assessment
+  (still `UnlockValidated=$false`; that helper never performs the unlock).
+- The unlock stays volatile (per boot, no VBIOS flash) and the build keeps its
+  `entryLatchedSs1Full` EXPERIMENTAL framing: this is a local hardware success on
+  one machine, not an upstream review.
+
 ## Unreleased — refuse USB staging while BitLocker protection is active
 
 - `stage-usb.ps1` refuses before the first write while BitLocker protection on C:

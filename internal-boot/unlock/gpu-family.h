@@ -36,8 +36,14 @@
 /* Existing 3090/3090 Ti combinations are unchanged. Issue #73 adds only
  * the GA102 RTX 3080 12 GiB tuple, not a free ID/memory cross product. The
  * B760M/Maxsun port adds the RTX 3080 10 GiB LHR tuple (10de:2216, 0x2800)
- * with its own PROM/capture evidence. */
-#if !(((GU_BOARD_ID == 0x220410deU || GU_BOARD_ID == 0x220310deU) && (GU_DEVICE_MEMORY_SIZE == 0x6000U || GU_DEVICE_MEMORY_SIZE == 0x5ff4U)) || (GU_BOARD_ID == 0x220a10deU && GU_DEVICE_MEMORY_SIZE == 0x3000U) || (GU_BOARD_ID == 0x221610deU && GU_DEVICE_MEMORY_SIZE == 0x2800U))
+ * with its own PROM/capture evidence. The local X99 fork admits the RTX 3080
+ * 10 GiB non-LHR tuple (10de:2206, 0x2800) from this machine's own read-only
+ * captures (diagnostic-captures/2206-x99): same GA102 chip, memory and nvgop
+ * 60009 .text as a reviewed card. Locally hardware-proven on this machine
+ * (2027-01-01): the headless USB unlock released cleanly (FINAL status=0) and
+ * measured ~1.8x tensor FP16 throughput; see
+ * research/profile/evidence/x99-3080-2206-usb.md. Still not an upstream review. */
+#if !(((GU_BOARD_ID == 0x220410deU || GU_BOARD_ID == 0x220310deU) && (GU_DEVICE_MEMORY_SIZE == 0x6000U || GU_DEVICE_MEMORY_SIZE == 0x5ff4U)) || (GU_BOARD_ID == 0x220a10deU && GU_DEVICE_MEMORY_SIZE == 0x3000U) || (GU_BOARD_ID == 0x221610deU && GU_DEVICE_MEMORY_SIZE == 0x2800U) || (GU_BOARD_ID == 0x220610deU && GU_DEVICE_MEMORY_SIZE == 0x2800U))
 #error Card identity or memory is outside the reviewed GA102 family combinations
 #endif
 #elif GU_GPU_FAMILY == GU_GPU_FAMILY_GA104
